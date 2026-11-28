@@ -979,6 +979,13 @@
                 
                 this.renderAll();
             },
+                
+                // Marcar botón activo ignorando el del modo oscuro
+                const targetBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.textContent.toLowerCase().includes(viewId === 'planner' ? 'planificador' : viewId === 'dishes' ? 'recetas' : viewId === 'rules' ? 'reglas' : viewId === 'fixed' ? 'fijos' : viewId === 'stats' ? 'estadísticas' : 'datos'));
+                if (targetBtn) targetBtn.classList.add('active');
+                
+                this.renderAll();
+            },
 
             toggleDarkMode() {
                 this.state.config.darkMode = !this.state.config.darkMode;
