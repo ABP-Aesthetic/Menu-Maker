@@ -3,61 +3,1738 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu-Maker 🌿</title>
+    <title>Menu's Planning 🌿</title>
     <style>
+        /* ==========================================================================
+           1. VARIABLES DE ESTILO (PALETA PASTEL, AESTHETIC & ZEN)
+           ========================================================================== */
         :root {
             --bg-base: #faf6f0;
             --bg-card: #ffffff;
             --text-main: #4a4e4d;
             --text-muted: #8e9492;
             --border-color: #f1eae1;
+            
+            /* Colores pastel zen */
             --pastel-sage: #e2ecc8;
             --pastel-sage-dark: #cbd4b0;
+            --pastel-pink: #fce1e4;
+            --pastel-pink-dark: #ebbcc1;
+            --pastel-lavender: #eedffd;
+            --pastel-blue: #d8f3dc;
+            --pastel-cream: #fff3cd;
+            --pastel-sky: #d0ebf7;
+
             --radius: 18px;
+            --radius-sm: 10px;
             --shadow: 0 8px 30px rgba(160, 145, 125, 0.06);
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
+        /* Modo Oscuro Opcional (Muted Pastel Dark) */
+        body.dark-mode {
+            --bg-base: #232526;
+            --bg-card: #2d3032;
+            --text-main: #e3e3e3;
+            --text-muted: #a0a5a4;
+            --border-color: #3a3f41;
+            
+            --pastel-sage: #4e5945;
+            --pastel-sage-dark: #637258;
+            --pastel-pink: #5c4346;
+            --pastel-pink-dark: #755559;
+            --pastel-lavender: #4a3e56;
+            --pastel-blue: #324a38;
+            --pastel-cream: #544b31;
+            --pastel-sky: #354952;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ==========================================================================
+           2. ESTILOS GENERALES Y ANIMACIONES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
         body {
-            font-family: 'Segoe UI', system-ui, sans-serif;
             background-color: var(--bg-base);
             color: var(--text-main);
-            margin: 0;
-            padding: 2rem;
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 60px;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        /* Animación de entrada suave */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* ==========================================================================
+           3. ESTRUCTURA DE LA INTERFAZ / NAVEGACIÓN
+           ========================================================================== */
+        header {
+            background: var(--bg-card);
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-height: 100vh;
+            gap: 1rem;
+            transition: var(--transition);
         }
+
+        @media(min-width: 768px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-area h1 {
+            font-size: 1.6rem;
+            color: var(--text-main);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: var(--border-color);
+        }
+
+        .nav-btn.active {
+            background: var(--pastel-sage);
+            color: var(--text-main);
+            border-color: var(--pastel-sage-dark);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1240px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+
+        /* Componentes Comunes: Tarjetas y Formularios */
         .card {
             background: var(--bg-card);
             border-radius: var(--radius);
-            padding: 2.5rem;
+            padding: 1.8rem;
             box-shadow: var(--shadow);
-            max-width: 600px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media(min-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], select {
             width: 100%;
-            text-align: center;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-base);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--pastel-sage-dark);
+            box-shadow: 0 0 0 3px var(--pastel-sage);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-sage { background: var(--pastel-sage); color: var(--text-main); border-color: var(--pastel-sage-dark); }
+        .btn-sage:hover { background: var(--pastel-sage-dark); }
+        .btn-pink { background: var(--pastel-pink); color: var(--text-main); border-color: var(--pastel-pink-dark); }
+        .btn-pink:hover { background: var(--pastel-pink-dark); }
+        .btn-outline { background: transparent; border-color: var(--border-color); color: var(--text-main); }
+        .btn-outline:hover { background: var(--border-color); }
+        .btn-danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+        .btn-danger:hover { background: #fca5a5; }
+
+        /* ==========================================================================
+           4. SECCIÓN: PLANIFICADOR SEMANAL (CALENDARIO)
+           ========================================================================= */
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .week-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius);
             border: 1px solid var(--border-color);
         }
-        h1 { margin-bottom: 0.5rem; color: var(--text-main); }
-        p { color: var(--text-muted); line-height: 1.5; }
-        .badge {
-            display: inline-block;
-            background: var(--pastel-sage);
-            color: var(--text-main);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-weight: 600;
-            margin-top: 1rem;
+
+        .planner-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            text-align: left;
         }
+
+        .planner-table th, .planner-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .planner-table th {
+            background: var(--bg-base);
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .planner-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .day-column {
+            font-weight: 600;
+            width: 15%;
+            min-width: 110px;
+        }
+
+        .day-date-sub {
+            display: block;
+            font-weight: normal;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .cell-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .cell-badge {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            align-self: flex-start;
+            font-weight: 600;
+        }
+        .badge-fixed { background: var(--pastel-sky); color: #1e40af; }
+        .badge-event { background: var(--pastel-lavender); color: #6b21a8; }
+        .badge-manual { background: var(--pastel-cream); color: #92400e; }
+        .badge-auto { background: var(--pastel-blue); color: #065f46; }
+
+        /* ==========================================================================
+           5. SECCIÓN: GESTIÓN DE PLATOS
+           ========================================================================== */
+        .search-filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-direction: column;
+        }
+
+        @media(min-width: 600px) {
+            .search-filter-bar { flex-direction: row; }
+        }
+
+        .dish-list-container {
+            max-height: 450px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem;
+            background: var(--bg-base);
+        }
+
+        .dish-item {
+            background: var(--bg-card);
+            padding: 0.9rem 1.2rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .dish-item:hover {
+            transform: translateX(4px);
+            border-color: var(--pastel-sage-dark);
+        }
+
+        .dish-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .dish-name {
+            font-weight: 500;
+        }
+
+        .season-indicator {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .dish-actions {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--bg-base);
+        }
+
+        /* ==========================================================================
+           6. NOTIFICACIONES TOAST Y MODAL
+           ========================================================================== */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            color: var(--text-main);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--pastel-sage-dark);
+            min-width: 280px;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            font-weight: 500;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Modal simple */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ==========================================================================
+           7. ESTADÍSTICAS Y AJUSTES
+           ========================================================================== */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-base);
+            padding: 1.2rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+        }
+
+        .stat-row span:last-child {
+            font-weight: 600;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            cursor: pointer;
+        }
+
+        .toggle-input {
+            width: 44px;
+            height: 24px;
+            appearance: none;
+            background: var(--border-color);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .toggle-input:checked {
+            background: var(--pastel-sage-dark);
+        }
+
+        .toggle-input::before {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: white;
+            top: 3px; left: 3px;
+            transition: var(--transition);
+        }
+
+        .toggle-input:checked::before {
+            transform: translateX(20px);
+        }
+
     </style>
 </head>
 <body>
-    <div class="card">
-        <span style="font-size: 3rem;">🌿</span>
-        <h1>Menu-Maker</h1>
-        <p>¡Tu aplicación web de planificación de menús y recetas está en marcha en GitHub!</p>
-        <div class="badge">🚀 Versión Inicial Preparada</div>
-        <p style="margin-top: 1.5rem; font-size: 0.9rem;">Próximamente integraremos la nueva sección de recetas con buscador de hashtags, filtros SÍ/NO y mucho más.</p>
+
+    <header>
+        <div class="logo-area">
+            <span style="font-size: 1.8rem;">🌿</span>
+            <h1>Menu's Planning</h1>
+        </div>
+        <nav>
+            <button class="nav-btn active" onclick="App.changeView('planner')">📅 Planificador</button>
+            <button class="nav-btn" onclick="App.changeView('dishes')">🍲 Platos</button>
+            <button class="nav-btn" onclick="App.changeView('rules')">⚙️ Reglas</button>
+            <button class="nav-btn" onclick="App.changeView('fixed')">📌 Fijos & Eventos</button>
+            <button class="nav-btn" onclick="App.changeView('stats')">📊 Estadísticas</button>
+            <button class="nav-btn" onclick="App.changeView('data')">💾 Datos</button>
+            <button class="nav-btn" onclick="App.toggleDarkMode()" id="dark-mode-toggle">🌙</button>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section id="view-planner" class="view-section active">
+            <div class="calendar-controls">
+                <div>
+                    <button class="btn btn-outline" onclick="App.navigateWeek(-1)">⬅️ Ant.</button>
+                    <button class="btn btn-outline" onclick="App.navigateWeek(0)">Hoy</button>
+                    <button class="btn btn-outline" onclick="App.navigateWeek(1)">Sig. ➡️</button>
+                </div>
+                <h2 class="week-title" id="week-range-label">Semana del ...</h2>
+                <button class="btn btn-sage" onclick="App.generateCurrentWeekAutomatic()">✨ Generar Semana Inteligente</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="planner-table">
+                    <thead>
+                        <tr>
+                            <th>Día de la semana</th>
+                            <th>☀️ Almuerzo / Comida</th>
+                            <th>🌙 Cena</th>
+                        </tr>
+                    </thead>
+                    <tbody id="planner-tbody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="view-dishes" class="view-section">
+            <div class="grid-2">
+                <div class="card">
+                    <h3 id="dish-form-title" style="margin-bottom: 1.2rem;">✨ Añadir Nuevo Plato</h3>
+                    <form id="dish-form" onsubmit="App.handleDishSubmit(event)">
+                        <input type="hidden" id="dish-id">
+                        <div class="form-group">
+                            <label for="dish-name">Nombre del Plato</label>
+                            <input type="text" id="dish-name" placeholder="Ej. Paella de Verduras, Crema de Calabacín..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dish-type">Momento del Día</label>
+                            <select id="dish-type" required>
+                                <option value="lunch">☀️ Almuerzo / Comida</option>
+                                <option value="dinner">🌙 Cena</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dish-season">Temporada Recomendada</label>
+                            <select id="dish-season" required>
+                                <option value="all">➖ Disponible Todo el Año</option>
+                                <option value="summer">☀️ Verano (Abril - Septiembre)</option>
+                                <option value="winter">❄️ Invierno (Noviembre - Febrero)</option>
+                            </select>
+                        </div>
+                        <div style="display:flex; gap:0.5rem; margin-top:1.5rem;">
+                            <button type="submit" class="btn btn-sage" style="flex:1;">Guardar Plato</button>
+                            <button type="button" class="btn btn-outline" id="btn-cancel-dish" onclick="App.resetDishForm()" style="display:none;">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>📋 Inventario de Recetas</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Administra tus listas exclusivas de comidas y cenas.</p>
+                    
+                    <div class="search-filter-bar">
+                        <input type="text" id="dish-search" placeholder="🔍 Buscar plato..." oninput="App.renderDishesLists()">
+                        <select id="dish-filter-season" onchange="App.renderDishesLists()">
+                            <option value="all_filters">Todas las temporadas</option>
+                            <option value="all">➖ Todo el año</option>
+                            <option value="summer">☀️ Verano</option>
+                            <option value="winter">❄️ Invierno</option>
+                        </select>
+                    </div>
+
+                    <h4 style="margin: 1rem 0 0.5rem 0; color: var(--text-muted); font-size:0.9rem;">☀️ COMIDAS</h4>
+                    <div class="dish-list-container" id="list-lunch-dishes"></div>
+
+                    <h4 style="margin: 1rem 0 0.5rem 0; color: var(--text-muted); font-size:0.9rem;">🌙 CENAS</h4>
+                    <div class="dish-list-container" id="list-dinner-dishes"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-rules" class="view-section">
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">⚙️ Configuración de Frecuencias y Límites Inteligentes</h3>
+                <form id="rules-form" onsubmit="App.saveRules(event)">
+                    
+                    <div class="grid-2">
+                        <div style="background: var(--bg-base); padding: 1.2rem; border-radius: var(--radius-sm);">
+                            <h4 style="margin-bottom:1rem; color: var(--text-main)">☀️ Para las Comidas (Almuerzos)</h4>
+                            <div class="grid-2" style="gap:1rem; margin-bottom:1rem;">
+                                <div class="form-group">
+                                    <label>Mínimo por semana</label>
+                                    <input type="number" id="rule-min-lunch-wk" min="0" max="7" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Máximo por semana</label>
+                                    <input type="number" id="rule-max-lunch-wk" min="1" max="7" required>
+                                </div>
+                            </div>
+                            <div class="grid-2" style="gap:1rem;">
+                                <div class="form-group">
+                                    <label>Mínimo por mes</label>
+                                    <input type="number" id="rule-min-lunch-mo" min="0" max="31" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Máximo por mes</label>
+                                    <input type="number" id="rule-max-lunch-mo" min="1" max="31" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: var(--bg-base); padding: 1.2rem; border-radius: var(--radius-sm);">
+                            <h4 style="margin-bottom:1rem; color: var(--text-main)">🌙 Para las Cenas</h4>
+                            <div class="grid-2" style="gap:1rem; margin-bottom:1rem;">
+                                <div class="form-group">
+                                    <label>Mínimo por semana</label>
+                                    <input type="number" id="rule-min-dinner-wk" min="0" max="7" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Máximo por semana</label>
+                                    <input type="number" id="rule-max-dinner-wk" min="1" max="7" required>
+                                </div>
+                            </div>
+                            <div class="grid-2" style="gap:1rem;">
+                                <div class="form-group">
+                                    <label>Mínimo por mes</label>
+                                    <input type="number" id="rule-min-dinner-mo" min="0" max="31" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Máximo por mes</label>
+                                    <input type="number" id="rule-max-dinner-mo" min="1" max="31" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 1.5rem; box-shadow: none; background: var(--bg-base);">
+                        <h4 style="margin-bottom: 1rem;">🛡️ Restricciones de Proximidad Cruzada</h4>
+                        
+                        <label class="toggle-container">
+                            <input type="checkbox" id="rule-no-consecutive" class="toggle-input">
+                            <span>Impedir terminantemente el mismo plato en días consecutivos (comida/cena seguidos o de un día a otro)</span>
+                        </label>
+
+                        <div class="form-group" style="max-width: 400px; margin-top: 1rem;">
+                            <label for="rule-separation-days">Separación mínima obligatoria para un mismo plato:</label>
+                            <select id="rule-separation-days">
+                                <option value="0">0 días (Puede repetirse libremente respetando máximos)</option>
+                                <option value="1">1 día de separación intermedio</option>
+                                <option value="2">2 días de separación intermedia</option>
+                                <option value="3">3 días de separación intermedia</option>
+                                <option value="4">4 días de separación intermedia</option>
+                                <option value="5">5 días o más</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 1.5rem;">
+                        <button type="submit" class="btn btn-sage" style="padding: 0.8rem 2.5rem;">💾 Guardar Reglas del Sistema</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="view-fixed" class="view-section">
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📌 Reglas de Platos Fijos Obligatorios</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">Configura platos fijos inamovibles (Ej. Viernes Almuerzo = Paella).</p>
+                    
+                    <form onsubmit="App.handleAddFixedMeal(event)">
+                        <div class="form-group">
+                            <label>Día de la Semana</label>
+                            <select id="fixed-day-select" required>
+                                <option value="1">Lunes</option><option value="2">Martes</option>
+                                <option value="3">Miércoles</option><option value="4">Jueves</option>
+                                <option value="5">Viernes</option><option value="6">Sábado</option>
+                                <option value="0">Domingo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Turno</label>
+                            <select id="fixed-type-select" onchange="App.populateFixedDishDropdown()" required>
+                                <option value="lunch">☀️ Almuerzo / Comida</option>
+                                <option value="dinner">🌙 Cena</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Plato Asignado</label>
+                            <select id="fixed-dish-select" required>
+                                </select>
+                        </div>
+                        <button type="submit" class="btn btn-sage" style="width: 100%; margin-top: 0.5rem;">Añadir Regla Fija</button>
+                    </form>
+
+                    <h4 style="margin: 1.5rem 0 0.5rem 0; font-size: 0.95rem;">Reglas Activas</h4>
+                    <div id="fixed-rules-container" class="dish-list-container" style="max-height: 250px;"></div>
+                </div>
+
+                <div class="card">
+                    <h3>🎉 Eventos Especiales y Bloqueos de Fecha</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">Registra comidas fuera de casa o celebraciones para bloquear la casilla.</p>
+                    
+                    <form onsubmit="App.handleAddEvent(event)">
+                        <div class="form-group">
+                            <label>Fecha Concreta</label>
+                            <input type="date" id="event-date-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Turno</label>
+                            <select id="event-type-select" required>
+                                <option value="lunch">☀️ Almuerzo / Comida</option>
+                                <option value="dinner">🌙 Cena</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Etiqueta / Descripción del Evento</label>
+                            <input type="text" id="event-title-input" placeholder="Ej. Cena con Amigos, Restaurante Japones..." required>
+                        </div>
+                        <button type="submit" class="btn btn-pink" style="width: 100%; margin-top: 0.5rem;">Bloquear Fecha con Evento</button>
+                    </form>
+
+                    <h4 style="margin: 1.5rem 0 0.5rem 0; font-size: 0.95rem;">Próximos Bloqueos Programados</h4>
+                    <div id="events-list-container" class="dish-list-container" style="max-height: 250px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-stats" class="view-section">
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">📊 Auditoría e Historial de Consumo</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Métricas de distribución acumuladas en base al histórico registrado.</p>
+                <div class="stat-grid" id="stats-grid-container">
+                    </div>
+            </div>
+        </section>
+
+        <section id="view-data" class="view-section">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h3 style="margin-bottom: 1.2rem;">💾 Copias de Seguridad e Intercambio JSON</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Toda tu información se procesa localmente en el navegador. Utiliza las siguientes herramientas para transferir o respaldar tus datos.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <h4 style="margin-bottom: 0.5rem;">Descargar Respaldo</h4>
+                        <button class="btn btn-sage" onclick="App.exportDataJSON()" style="width:100%;">📥 Exportar Base de Datos Completa (.json)</button>
+                    </div>
+                    
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+                    
+                    <div>
+                        <h4 style="margin-bottom: 0.5rem;">Restaurar Respaldo</h4>
+                        <input type="file" id="import-file-input" accept=".json" style="margin-bottom:0.5rem;">
+                        <button class="btn btn-pink" onclick="App.importDataJSON()" style="width:100%;">📤 Cargar e Importar Archivo JSON</button>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+
+                    <div>
+                        <h4 style="margin-bottom: 0.5rem; color:#991b1b;">Zona de Peligro</h4>
+                        <button class="btn btn-danger" onclick="App.factoryReset()" style="width:100%;">⚠️ Restablecer Valores de Fábrica (Borrar Todo)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
+
+    <div id="toast-container"></div>
+
+    <div class="modal" id="generic-modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 1rem;" id="modal-title">Aviso</h3>
+            <p id="modal-body" style="margin-bottom: 1.5rem; font-size: 0.95rem;"></p>
+            <div style="display:flex; justify-content: flex-end; gap:0.5rem;">
+                <button class="btn btn-outline" onclick="App.closeModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        // --- 8.1 ESTRUCTURAS DE DATOS ORIGINALES DE RESPALDO (MOCK INITIAL DATA) ---
+        const INITIAL_DISHES = [
+            { id: "1", name: "Paella Valenciana de Pollo", type: "lunch", season: "all" },
+            { id: "2", name: "Gazpacho Andaluz Fresco", type: "lunch", season: "summer" },
+            { id: "3", name: "Lentejas Estofadas con Verduras", type: "lunch", season: "winter" },
+            { id: "4", name: "Salmón a la Plancha con Ensalada", type: "dinner", season: "all" },
+            { id: "5", name: "Crema de Calabaza Caliente", type: "dinner", season: "winter" },
+            { id: "6", name: "Pizza Casera Margarita", type: "dinner", season: "all" },
+            { id: "7", name: "Ensalada Campera de Patata", type: "lunch", season: "summer" },
+            { id: "8", name: "Tortilla de Patatas", type: "lunch", season: "all" },
+            { id: "9", name: "Hamburguesa de Pollo con Canónigos", type: "dinner", season: "all" },
+            { id: "10", name: "Sopa de Picadillo", type: "dinner", season: "winter" }
+        ];
+
+        // --- 8.2 CONTROLLER GLOBAL DE LA APP ---
+        const App = {
+            state: {
+                dishes: [],
+                fixedMeals: [],
+                events: [],
+                calendar: {}, // Almacena fechas formato 'YYYY-MM-DD': { lunch: {type, id, label}, dinner: {type, id, label} }
+                config: {
+                    minLunchWeek: 0, maxLunchWeek: 3, minLunchMonth: 0, maxLunchMonth: 10,
+                    minDinnerWeek: 0, maxDinnerWeek: 3, minDinnerMonth: 0, maxDinnerMonth: 10,
+                    noConsecutive: true,
+                    separationDays: 2,
+                    darkMode: false
+                },
+                currentMonday: null // Objeto Date que marca el lunes de la semana visible
+            },
+
+            // Inicialización de la App
+            init() {
+                this.loadLocalStorage();
+                this.setInitialWeek();
+                this.renderAll();
+                this.populateFixedDishDropdown();
+            },
+
+            // Almacenamiento Local
+            loadLocalStorage() {
+                const localData = localStorage.getItem("menus_planning_db");
+                if (localData) {
+                    try {
+                        const parsed = JSON.parse(localData);
+                        this.state.dishes = parsed.dishes || [];
+                        this.state.fixedMeals = parsed.fixedMeals || [];
+                        this.state.events = parsed.events || [];
+                        this.state.calendar = parsed.calendar || {};
+                        this.state.config = { ...this.state.config, ...parsed.config };
+                    } catch (e) {
+                        this.showToast("Error al cargar la memoria interna. Reajustando.");
+                    }
+                } else {
+                    // Carga inicial amigable por defecto
+                    this.state.dishes = [...INITIAL_DISHES];
+                    this.state.fixedMeals = [
+                        { id: "f1", dayOfWeek: 5, type: "lunch", dishId: "1" }, // Viernes Paella
+                        { id: "f2", dayOfWeek: 0, type: "dinner", dishId: "6" } // Domingo Pizza
+                    ];
+                    this.saveLocalStorage();
+                }
+
+                // Cargar Tema Visual
+                if (this.state.config.darkMode) {
+                    document.body.classList.add("dark-mode");
+                    document.getElementById("dark-mode-toggle").textContent = "☀️";
+                }
+                this.loadRulesIntoForm();
+            },
+
+            saveLocalStorage() {
+                localStorage.setItem("menus_planning_db", JSON.stringify({
+                    dishes: this.state.dishes,
+                    fixedMeals: this.state.fixedMeals,
+                    events: this.state.events,
+                    calendar: this.state.calendar,
+                    config: this.state.config
+                }));
+            },
+
+            // --- 8.3 NAVEGACIÓN Y MANEJO DE FECHAS ---
+            setInitialWeek() {
+                const today = new Date();
+                this.state.currentMonday = this.getMondayOfDate(today);
+            },
+
+            getMondayOfDate(d) {
+                const date = new Date(d);
+                const day = date.getDay();
+                // Ajustar índice porque en España la semana empieza en Lunes (1) y Domingo es 0
+                const diff = date.getDate() - day + (day === 0 ? -6 : 1);
+                const monday = new Date(date.setDate(diff));
+                monday.setHours(0,0,0,0);
+                return monday;
+            },
+
+            formatDateString(date) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            },
+
+            navigateWeek(direction) {
+                if (direction === 0) {
+                    this.state.currentMonday = this.getMondayOfDate(new Date());
+                } else {
+                    this.state.currentMonday.setDate(this.state.currentMonday.getDate() + (direction * 7));
+                }
+                this.renderAll();
+            },
+
+            // --- 8.4 RENDERIZADORES COMPLETO DE INTERFAZ ---
+            renderAll() {
+                this.renderCalendarTable();
+                this.renderDishesLists();
+                this.renderFixedMealsList();
+                this.renderEventsList();
+                this.renderStatsDashboard();
+            },
+
+            changeView(viewId) {
+                document.querySelectorAll('.view-section').forEach(section => section.classList.remove('active'));
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                
+                document.getElementById(`view-${viewId}`).classList.add('active');
+                
+                // Marcar botón activo ignorando el del modo oscuro
+                const targetBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.textContent.toLowerCase().includes(viewId === 'planner' ? 'planificador' : viewId === 'dishes' ? 'platos' : viewId === 'rules' ? 'reglas' : viewId === 'fixed' ? 'fijos' : viewId === 'stats' ? 'estadísticas' : 'datos'));
+                if (targetBtn) targetBtn.classList.add('active');
+                
+                this.renderAll();
+            },
+
+            toggleDarkMode() {
+                this.state.config.darkMode = !this.state.config.darkMode;
+                document.body.classList.toggle("dark-mode");
+                document.getElementById("dark-mode-toggle").textContent = this.state.config.darkMode ? "☀️" : "🌙";
+                this.saveLocalStorage();
+            },
+
+            showToast(message) {
+                const container = document.getElementById("toast-container");
+                const toast = document.createElement("div");
+                toast.className = "toast";
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 400);
+                }, 3000);
+            },
+
+            openModal(title, body) {
+                document.getElementById("modal-title").textContent = title;
+                document.getElementById("modal-body").textContent = body;
+                document.getElementById("generic-modal").classList.add("active");
+            },
+
+            closeModal() {
+                document.getElementById("generic-modal").classList.remove("active");
+            },
+
+            // --- 8.5 LÓGICA DEL PLANIFICADOR: TABLA SEMANAL ---
+            renderCalendarTable() {
+                const tbody = document.getElementById("planner-tbody");
+                tbody.innerHTML = "";
+
+                const daysNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+                const monthsNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+                
+                // Clonar fecha base del lunes para iterar la semana
+                let loopDate = new Date(this.state.currentMonday);
+
+                // Imprimir rango en el header
+                const startLabel = `${loopDate.getDate()} ${monthsNames[loopDate.getMonth()]}`;
+                let endDate = new Date(loopDate);
+                endDate.setDate(endDate.getDate() + 6);
+                const endLabel = `${endDate.getDate()} ${monthsNames[endDate.getMonth()]} ${endDate.getFullYear()}`;
+                document.getElementById("week-range-label").textContent = `Semana del ${startLabel} al ${endLabel}`;
+
+                for (let i = 0; i < 7; i++) {
+                    const dateStr = this.formatDateString(loopDate);
+                    const dayOfWeekIndex = loopDate.getDay(); // 0 Dom, 1 Lun, etc.
+                    
+                    // Convertir índice nativo (0=Dom, 1=Lun) a nuestro índice (1=Lun ... 6=Sáb, 0=Dom)
+                    const normalizedDayIndex = dayOfWeekIndex;
+
+                    const rowData = this.state.calendar[dateStr] || { lunch: null, dinner: null };
+
+                    const tr = document.createElement("tr");
+
+                    // Celda de Día
+                    const tdDay = document.createElement("td");
+                    tdDay.className = "day-column";
+                    tdDay.innerHTML = `${daysNames[i === 6 ? 6 : i]} <span class="day-date-sub">${loopDate.getDate()}/${loopDate.getMonth()+1}</span>`;
+                    tr.appendChild(tdDay);
+
+                    // Celdas de Comida y Cena
+                    ['lunch', 'dinner'].forEach(type => {
+                        const tdMeal = document.createElement("td");
+                        const container = document.createElement("div");
+                        container.className = "cell-container";
+
+                        const slot = rowData[type];
+                        
+                        // Construcción del desplegable inteligente para cambio manual
+                        const select = document.createElement("select");
+                        select.innerHTML = `<option value="">-- Vacío / Elegir plato --</option>`;
+                        
+                        // Si existe un evento bloqueante de fecha, deshabilitar edición y mostrar evento
+                        const foundEvent = this.state.events.find(e => e.date === dateStr && e.type === type);
+                        
+                        if (foundEvent) {
+                            const badge = document.createElement("span");
+                            badge.className = "cell-badge badge-event";
+                            badge.textContent = `🎉 Evento: ${foundEvent.title}`;
+                            container.appendChild(badge);
+                            select.style.display = "none";
+                        } else {
+                            // Cargar opciones válidas según el tipo
+                            this.state.dishes.filter(d => d.type === type).forEach(dish => {
+                                const opt = document.createElement("option");
+                                opt.value = dish.id;
+                                if (slot && slot.type === 'dish' && slot.id === dish.id) {
+                                    opt.selected = true;
+                                }
+                                opt.textContent = `${this.getSeasonEmoji(dish.season)} ${dish.name}`;
+                                select.appendChild(opt);
+                            });
+
+                            select.onchange = (e) => this.handleManualCellChange(dateStr, type, e.target.value);
+                            container.appendChild(select);
+
+                            // Mostrar etiqueta de origen del plato
+                            if (slot) {
+                                const badge = document.createElement("span");
+                                if (slot.origin === 'fixed') {
+                                    badge.className = "cell-badge badge-fixed";
+                                    badge.textContent = "📌 Regla Fija Obligatoria";
+                                } else if (slot.origin === 'manual') {
+                                    badge.className = "cell-badge badge-manual";
+                                    badge.textContent = "✍️ Ajustado Manualmente";
+                                } else {
+                                    badge.className = "cell-badge badge-auto";
+                                    badge.textContent = "✨ Auto-Generado";
+                                }
+                                container.appendChild(badge);
+                            }
+                        }
+
+                        tdMeal.appendChild(container);
+                        tr.appendChild(tdMeal);
+                    });
+
+                    tbody.appendChild(tr);
+                    loopDate.setDate(loopDate.getDate() + 1);
+                }
+            },
+
+            getSeasonEmoji(season) {
+                if (season === 'summer') return '☀️';
+                if (season === 'winter') return '❄️';
+                return '➖';
+            },
+
+            handleManualCellChange(dateStr, type, dishId) {
+                if (!this.state.calendar[dateStr]) {
+                    this.state.calendar[dateStr] = { lunch: null, dinner: null };
+                }
+
+                if (dishId === "") {
+                    this.state.calendar[dateStr][type] = null;
+                } else {
+                    this.state.calendar[dateStr][type] = {
+                        type: 'dish',
+                        id: dishId,
+                        origin: 'manual'
+                    };
+                }
+                this.saveLocalStorage();
+                this.renderAll();
+                this.showToast("Cambio guardado automáticamente.");
+            },
+
+            // --- 8.6 GESTIÓN DE PLATOS INVENTARIO ---
+            populateFixedDishDropdown() {
+                const type = document.getElementById("fixed-type-select").value;
+                const select = document.getElementById("fixed-dish-select");
+                select.innerHTML = "";
+                this.state.dishes.filter(d => d.type === type).forEach(dish => {
+                    const opt = document.createElement("option");
+                    opt.value = dish.id;
+                    opt.textContent = dish.name;
+                    select.appendChild(opt);
+                });
+            },
+
+            handleDishSubmit(e) {
+                e.preventDefault();
+                const idInput = document.getElementById("dish-id").value;
+                const nameInput = document.getElementById("dish-name").value.trim();
+                const typeInput = document.getElementById("dish-type").value;
+                const seasonInput = document.getElementById("dish-season").value;
+
+                if (!nameInput) return;
+
+                if (idInput) {
+                    // Modo edición
+                    const dish = this.state.dishes.find(d => d.id === idInput);
+                    if (dish) {
+                        dish.name = nameInput;
+                        dish.type = typeInput;
+                        dish.season = seasonInput;
+                        this.showToast("Plato actualizado.");
+                    }
+                } else {
+                    // Nuevo Plato
+                    const newDish = {
+                        id: Date.now().toString(),
+                        name: nameInput,
+                        type: typeInput,
+                        season: seasonInput
+                    };
+                    this.state.dishes.push(newDish);
+                    this.showToast("Plato creado correctamente.");
+                }
+
+                this.resetDishForm();
+                this.saveLocalStorage();
+                this.renderAll();
+                this.populateFixedDishDropdown();
+            },
+
+            editDish(id) {
+                const dish = this.state.dishes.find(d => d.id === id);
+                if (!dish) return;
+
+                document.getElementById("dish-id").value = dish.id;
+                document.getElementById("dish-name").value = dish.name;
+                document.getElementById("dish-type").value = dish.type;
+                document.getElementById("dish-season").value = dish.season;
+
+                document.getElementById("dish-form-title").textContent = "📝 Editar Plato";
+                document.getElementById("btn-cancel-dish").style.display = "inline-flex";
+            },
+
+            deleteDish(id) {
+                const dish = this.state.dishes.find(d => d.id === id);
+                if (!dish) return;
+
+                if (confirm(`¿Estás completamente seguro de eliminar el plato "${dish.name}"? Se borrará de las reglas fijas y el historial.`)) {
+                    this.state.dishes = this.state.dishes.filter(d => d.id !== id);
+                    this.state.fixedMeals = this.state.fixedMeals.filter(f => f.dishId !== id);
+                    
+                    // Limpiar referencias del calendario
+                    for (let date in this.state.calendar) {
+                        if (this.state.calendar[date].lunch && this.state.calendar[date].lunch.id === id) this.state.calendar[date].lunch = null;
+                        if (this.state.calendar[date].dinner && this.state.calendar[date].dinner.id === id) this.state.calendar[date].dinner = null;
+                    }
+
+                    this.saveLocalStorage();
+                    this.renderAll();
+                    this.populateFixedDishDropdown();
+                    this.showToast("Plato eliminado con éxito.");
+                }
+            },
+
+            resetDishForm() {
+                document.getElementById("dish-id").value = "";
+                document.getElementById("dish-form").reset();
+                document.getElementById("dish-form-title").textContent = "✨ Añadir Nuevo Plato";
+                document.getElementById("btn-cancel-dish").style.display = "none";
+            },
+
+            renderDishesLists() {
+                const query = document.getElementById("dish-search").value.toLowerCase();
+                const seasonFilter = document.getElementById("dish-filter-season").value;
+
+                const containerLunch = document.getElementById("list-lunch-dishes");
+                const containerDinner = document.getElementById("list-dinner-dishes");
+
+                containerLunch.innerHTML = "";
+                containerDinner.innerHTML = "";
+
+                const filtered = this.state.dishes.filter(d => {
+                    const matchesSearch = d.name.toLowerCase().includes(query);
+                    const matchesSeason = (seasonFilter === "all_filters") || (d.season === seasonFilter);
+                    return matchesSearch && matchesSeason;
+                });
+
+                filtered.forEach(dish => {
+                    const div = document.createElement("div");
+                    div.className = "dish-item";
+                    
+                    let seasonText = "Todo el año";
+                    if (dish.season === 'summer') seasonText = "Verano ☀️";
+                    if (dish.season === 'winter') seasonText = "Invierno ❄️";
+
+                    div.innerHTML = `
+                        <div class="dish-info">
+                            <span class="dish-name">${dish.name}</span>
+                            <span class="season-indicator">${this.getSeasonEmoji(dish.season)} ${seasonText}</span>
+                        </div>
+                        <div class="dish-actions">
+                            <button class="action-btn" onclick="App.editDish('${dish.id}')" title="Editar">📝</button>
+                            <button class="action-btn" onclick="App.deleteDish('${dish.id}')" title="Eliminar" style="color:#ef4444;">🗑️</button>
+                        </div>
+                    `;
+
+                    if (dish.type === 'lunch') {
+                        containerLunch.appendChild(div);
+                    } else {
+                        containerDinner.appendChild(div);
+                    }
+                });
+
+                if (containerLunch.innerHTML === "") containerLunch.innerHTML = `<p style="padding:1rem;color:var(--text-muted);font-size:0.9rem;">Ningún almuerzo coincide.</p>`;
+                if (containerDinner.innerHTML === "") containerDinner.innerHTML = `<p style="padding:1rem;color:var(--text-muted);font-size:0.9rem;">Ninguna cena coincide.</p>`;
+            },
+
+            // --- 8.7 REGLAS FIJAS Y EVENTOS ---
+            handleAddFixedMeal(e) {
+                e.preventDefault();
+                const dayOfWeek = parseInt(document.getElementById("fixed-day-select").value);
+                const type = document.getElementById("fixed-type-select").value;
+                const dishId = document.getElementById("fixed-dish-select").value;
+
+                if (!dishId) {
+                    this.showToast("Primero debes crear un plato válido.");
+                    return;
+                }
+
+                // Verificar duplicados
+                const exists = this.state.fixedMeals.find(f => f.dayOfWeek === dayOfWeek && f.type === type);
+                if (exists) {
+                    if (!confirm("Ya existe una regla para ese día y turno. ¿Deseas sobreescribirla?")) return;
+                    this.state.fixedMeals = this.state.fixedMeals.filter(f => !(f.dayOfWeek === dayOfWeek && f.type === type));
+                }
+
+                this.state.fixedMeals.push({
+                    id: Date.now().toString(),
+                    dayOfWeek, type, dishId
+                });
+
+                this.saveLocalStorage();
+                this.renderAll();
+                this.showToast("Regla fija consolidada.");
+            },
+
+            deleteFixedMeal(id) {
+                this.state.fixedMeals = this.state.fixedMeals.filter(f => f.id !== id);
+                this.saveLocalStorage();
+                this.renderAll();
+                this.showToast("Regla fija removida.");
+            },
+
+            renderFixedMealsList() {
+                const container = document.getElementById("fixed-rules-container");
+                container.innerHTML = "";
+                const dayNames = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+
+                if (this.state.fixedMeals.length === 0) {
+                    container.innerHTML = `<p style="padding:1rem;color:var(--text-muted);font-size:0.9rem;">No hay platos fijos programados.</p>`;
+                    return;
+                }
+
+                this.state.fixedMeals.forEach(f => {
+                    const dish = this.state.dishes.find(d => d.id === f.dishId);
+                    const div = document.createElement("div");
+                    div.className = "dish-item";
+                    div.innerHTML = `
+                        <div class="dish-info">
+                            <span class="dish-name">${dayNames[f.dayOfWeek]} (${f.type === 'lunch' ? 'Comida' : 'Cena'})</span>
+                            <span class="season-indicator">📌 ${dish ? dish.name : 'Plato Desconocido'}</span>
+                        </div>
+                        <button class="action-btn" onclick="App.deleteFixedMeal('${f.id}')" style="color:#ef4444;">🗑️</button>
+                    `;
+                    container.appendChild(div);
+                });
+            },
+
+            handleAddEvent(e) {
+                e.preventDefault();
+                const date = document.getElementById("event-date-input").value;
+                const type = document.getElementById("event-type-select").value;
+                const title = document.getElementById("event-title-input").value.trim();
+
+                if (!date || !title) return;
+
+                // Evitar colisión duplicada exacta
+                this.state.events = this.state.events.filter(ev => !(ev.date === date && ev.type === type));
+
+                this.state.events.push({ id: Date.now().toString(), date, type, title });
+                
+                // Si la fecha coincide con la planificación cargada en memoria, limpiar celda para prioridad
+                if (this.state.calendar[date]) {
+                    this.state.calendar[date][type] = { type: 'event', id: null, label: title };
+                }
+
+                document.getElementById("event-title-input").value = "";
+                this.saveLocalStorage();
+                this.renderAll();
+                this.showToast("Fecha bloqueada con el evento.");
+            },
+
+            deleteEvent(id) {
+                this.state.events = this.state.events.filter(e => e.id !== id);
+                this.saveLocalStorage();
+                this.renderAll();
+                this.showToast("Evento eliminado.");
+            },
+
+            renderEventsList() {
+                const container = document.getElementById("events-list-container");
+                container.innerHTML = "";
+
+                if (this.state.events.length === 0) {
+                    container.innerHTML = `<p style="padding:1rem;color:var(--text-muted);font-size:0.9rem;">No hay eventos agendados.</p>`;
+                    return;
+                }
+
+                // Ordenar cronológicamente
+                const sortedEvents = [...this.state.events].sort((a,b) => b.date.localeCompare(a.date));
+
+                sortedEvents.forEach(ev => {
+                    const div = document.createElement("div");
+                    div.className = "dish-item";
+                    div.innerHTML = `
+                        <div class="dish-info">
+                            <span class="dish-name">${ev.date.split('-').reverse().join('/')} - ${ev.type === 'lunch' ? 'Comida' : 'Cena'}</span>
+                            <span class="season-indicator">🎉 ${ev.title}</span>
+                        </div>
+                        <button class="action-btn" onclick="App.deleteEvent('${ev.id}')" style="color:#ef4444;">🗑️</button>
+                    `;
+                    container.appendChild(div);
+                });
+            },
+
+            // --- 8.8 MANEJO DE REGLAS DE SISTEMA (FORM) ---
+            loadRulesIntoForm() {
+                document.getElementById("rule-min-lunch-wk").value = this.state.config.minLunchWeek;
+                document.getElementById("rule-max-lunch-wk").value = this.state.config.maxLunchWeek;
+                document.getElementById("rule-min-lunch-mo").value = this.state.config.minLunchMonth;
+                document.getElementById("rule-max-lunch-mo").value = this.state.config.maxLunchMonth;
+                
+                document.getElementById("rule-min-dinner-wk").value = this.state.config.minDinnerWeek;
+                document.getElementById("rule-max-dinner-wk").value = this.state.config.maxDinnerWeek;
+                document.getElementById("rule-min-dinner-mo").value = this.state.config.minDinnerMonth;
+                document.getElementById("rule-max-dinner-mo").value = this.state.config.maxDinnerMonth;
+
+                document.getElementById("rule-no-consecutive").checked = this.state.config.noConsecutive;
+                document.getElementById("rule-separation-days").value = this.state.config.separationDays;
+            },
+
+            saveRules(e) {
+                e.preventDefault();
+                this.state.config.minLunchWeek = parseInt(document.getElementById("rule-min-lunch-wk").value);
+                this.state.config.maxLunchWeek = parseInt(document.getElementById("rule-max-lunch-wk").value);
+                this.state.config.minLunchMonth = parseInt(document.getElementById("rule-min-lunch-mo").value);
+                this.state.config.maxLunchMonth = parseInt(document.getElementById("rule-max-lunch-mo").value);
+
+                this.state.config.minDinnerWeek = parseInt(document.getElementById("rule-min-dinner-wk").value);
+                this.state.config.maxDinnerWeek = parseInt(document.getElementById("rule-max-dinner-wk").value);
+                this.state.config.minDinnerMonth = parseInt(document.getElementById("rule-min-dinner-mo").value);
+                this.state.config.maxDinnerMonth = parseInt(document.getElementById("rule-max-dinner-mo").value);
+
+                this.state.config.noConsecutive = document.getElementById("rule-no-consecutive").checked;
+                this.state.config.separationDays = parseInt(document.getElementById("rule-separation-days").value);
+
+                this.saveLocalStorage();
+                this.showToast("Reglas de validación actualizadas con éxito.");
+            },
+
+
+            // ==========================================================================
+            // 9. MOTOR INTELIGENTE: ALGORITMO CON RETROCESO (BACKTRACKING ENGINE)
+            // ==========================================================================
+            generateCurrentWeekAutomatic() {
+                if (this.state.dishes.length === 0) {
+                    this.openModal("Faltan Datos", "No puedes planificar automáticamente si no tienes platos registrados en tu inventario. Crea algunos primero.");
+                    return;
+                }
+
+                // 1. Obtener el mapa lineal de fechas de la semana en curso (Lunes a Domingo)
+                const weekDates = [];
+                let d = new Date(this.state.currentMonday);
+                for(let i=0; i<7; i++) {
+                    weekDates.push(this.formatDateString(d));
+                    d.setDate(d.getDate() + 1);
+                }
+
+                // 2. Preparar la estructura temporal de asignación de la semana para el algoritmo
+                // Clonamos el estado global excluyendo las celdas de la semana en curso para que no distorsionen los cálculos
+                const workingCalendar = JSON.parse(JSON.stringify(this.state.calendar));
+                
+                // Inicializar slots obligatorios (Eventos y Platos Fijos)
+                const slotsToFill = []; // Lista de objetos { date, type } que la IA rellenará de forma aleatoria inteligente
+                
+                let dayCounter = 1; // 1 = Lunes, 2 = Martes ... 6 = Sábado, 0 = Domingo (según getDay nativo español coordinado)
+                
+                weekDates.forEach((dateStr) => {
+                    const parsedDate = new Date(dateStr);
+                    const currentDayOfWeek = parsedDate.getDay(); // Retorna el entero real del día de la semana
+
+                    if(!workingCalendar[dateStr]) {
+                        workingCalendar[dateStr] = { lunch: null, dinner: null };
+                    }
+
+                    ['lunch', 'dinner'].forEach(type => {
+                        // Comprobación A: ¿Tiene Evento registrado? Prioridad Absoluta 1
+                        const ev = this.state.events.find(e => e.date === dateStr && e.type === type);
+                        if(ev) {
+                            workingCalendar[dateStr][type] = { type: 'event', id: ev.id, origin: 'event' };
+                            return; // Salta ranura, ya tiene bloqueo duro
+                        }
+
+                        // Comprobación B: ¿Tiene Platos Fijos Obligatorios? Prioridad Absoluta 2
+                        const fixed = this.state.fixedMeals.find(f => f.dayOfWeek === currentDayOfWeek && f.type === type);
+                        if(fixed) {
+                            workingCalendar[dateStr][type] = { type: 'dish', id: fixed.dishId, origin: 'fixed' };
+                            return; // Asignado estáticamente por la regla fija
+                        }
+
+                        // Comprobación C: Si el usuario había fijado a mano y deseamos respetarlo, podríamos filtrarlo. 
+                        // Sin embargo, para que el botón de regeneración limpie lo autogenerado/vacío viejo, reseteamos a null:
+                        workingCalendar[dateStr][type] = null;
+                        slotsToFill.push({ dateStr, type, monthStr: dateStr.substring(0, 7) });
+                    });
+                });
+
+                // Mezclar aleatoriamente el orden de los slots para dar variabilidad orgánica estética
+                slotsToFill.sort(() => Math.random() - 0.5);
+
+                // Mezclar catálogo de platos antes de iniciar para diversificar las elecciones aleatorias
+                const randomizedDishes = [...this.state.dishes].sort(() => Math.random() - 0.5);
+
+                // Contador de iteraciones críticas para evitar cuelgues del navegador en escenarios sin solución matemática exacta
+                let totalNodesVisited = 0;
+                const MAX_NODES = 8000;
+
+                // 3. Definición recursiva interna del Backtracking
+                const backtrack = (slotIndex) => {
+                    totalNodesVisited++;
+                    if (totalNodesVisited > MAX_NODES) return false; // Parada de emergencia por sobrecarga recursiva
+
+                    // Condición de éxito total: Todas las casillas libres han sido rellenadas
+                    if (slotIndex === slotsToFill.length) {
+                        // Validar que las cuotas MÍNIMAS semanales/mensuales globales se cumplan si fuera estricto
+                        return true; 
+                    }
+
+                    const currentSlot = slotsToFill[slotIndex];
+                    const { dateStr, type, monthStr } = currentSlot;
+
+                    // Filtrar platos candidatos rápidos de acuerdo al tipo y temporada real del mes de la fecha
+                    const candidates = randomizedDishes.filter(dish => {
+                        if (dish.type !== type) return false;
+                        return this.isDishValidForSeason(dish.season, dateStr);
+                    });
+
+                    // Probar cada plato candidato en el árbol de búsqueda de combinaciones
+                    for (let dish of candidates) {
+                        if (this.checkAllConstraints(dish.id, dateStr, type, workingCalendar, weekDates, monthStr)) {
+                            // Hacer asignación tentativa
+                            workingCalendar[dateStr][type] = { type: 'dish', id: dish.id, origin: 'auto' };
+
+                            // Continuar recursión hacia el siguiente slot vacío
+                            if (backtrack(slotIndex + 1)) {
+                                return true;
+                            }
+
+                            // Si falló más adelante, deshacer la asignación (retroceso)
+                            workingCalendar[dateStr][type] = null;
+                        }
+                    }
+
+                    return false; // Ningún plato de la lista encaja en esta combinación, disparar retroceso
+                };
+
+                // Ejecución del motor algorítmico
+                const success = backtrack(0);
+
+                if (success) {
+                    this.state.calendar = workingCalendar;
+                    this.saveLocalStorage();
+                    this.renderAll();
+                    this.showToast("✨ Menú semanal balanceado con éxito.");
+                } else {
+                    this.openModal(
+                        "Combinación Imposible ⚠️", 
+                        "El motor inteligente ha analizado miles de variantes y no encuentra solución con tus reglas actuales. Intenta lo siguiente: 1) Registra más platos, 2) Reduce los días de separación en la pestaña 'Reglas' o 3) Flexibiliza los topes máximos por semana."
+                    );
+                }
+            },
+
+            // Validación Dinámica de Temporadas Oficiales en España
+            isDishValidForSeason(season, dateStr) {
+                if (season === 'all') return true;
+                const month = parseInt(dateStr.split('-')[1], 10); // Mes obtenido en formato entero (1-12)
+                
+                if (season === 'summer') {
+                    // Verano: Abril (4) a Septiembre (9) inclusive
+                    return (month >= 4 && month <= 9);
+                }
+                if (season === 'winter') {
+                    // Invierno: Noviembre (11) a Febrero (2) inclusive
+                    return (month === 11 || month === 12 || month === 1 || month === 2);
+                }
+                return true;
+            },
+
+            // Comprobación analítica integral de todas las restricciones del usuario
+            checkAllConstraints(dishId, targetDateStr, type, currentCal, weekDates, monthStr) {
+                const targetDate = new Date(targetDateStr);
+
+                // --- REGLA 1: DÍAS CONSECUTIVOS ---
+                if (this.state.config.noConsecutive) {
+                    // Comprobar día anterior
+                    const prevDay = new Date(targetDate);
+                    prevDay.setDate(prevDay.getDate() - 1);
+                    const prevStr = this.formatDateString(prevDay);
+                    if (currentCal[prevStr]) {
+                        if (currentCal[prevStr].lunch && currentCal[prevStr].lunch.id === dishId) return false;
+                        if (currentCal[prevStr].dinner && currentCal[prevStr].dinner.id === dishId) return false;
+                    }
+                    // Comprobar día posterior
+                    const nextDay = new Date(targetDate);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    const nextStr = this.formatDateString(nextDay);
+                    if (currentCal[nextStr]) {
+                        if (currentCal[nextStr].lunch && currentCal[nextStr].lunch.id === dishId) return false;
+                        if (currentCal[nextStr].dinner && currentCal[nextStr].dinner.id === dishId) return false;
+                    }
+                }
+
+                // --- REGLA 2: SEPARACIÓN MÍNIMA CONFIGURABLE (DÍAS DE MARGEN) ---
+                const margin = this.state.config.separationDays;
+                if (margin > 0) {
+                    for (let i = 1; i <= margin; i++) {
+                        // Revisar atrás en el tiempo
+                        const checkPast = new Date(targetDate);
+                        checkPast.setDate(checkPast.getDate() - i);
+                        const pastStr = this.formatDateString(checkPast);
+                        if (currentCal[pastStr]) {
+                            if (currentCal[pastStr].lunch && currentCal[pastStr].lunch.id === dishId) return false;
+                            if (currentCal[pastStr].dinner && currentCal[pastStr].dinner.id === dishId) return false;
+                        }
+                        // Revisar adelante en el tiempo
+                        const checkFuture = new Date(targetDate);
+                        checkFuture.setDate(checkFuture.getDate() + i);
+                        const futStr = this.formatDateString(checkFuture);
+                        if (currentCal[futStr]) {
+                            if (currentCal[futStr].lunch && currentCal[futStr].lunch.id === dishId) return false;
+                            if (currentCal[futStr].dinner && currentCal[futStr].dinner.id === dishId) return false;
+                        }
+                    }
+                }
+
+                // --- REGLA 3: LÍMITES MÁXIMOS SEMANALES ---
+                let weekCount = 0;
+                const maxWeekLimit = (type === 'lunch') ? this.state.config.maxLunchWeek : this.state.config.maxDinnerWeek;
+                
+                weekDates.forEach(dStr => {
+                    if (currentCal[dStr]) {
+                        if (currentCal[dStr][type] && currentCal[dStr][type].id === dishId) weekCount++;
+                    }
+                });
+                if (weekCount >= maxWeekLimit) return false;
+
+                // --- REGLA 4: LÍMITES MÁXIMOS MENSUALES ---
+                let monthCount = 0;
+                const maxMonthLimit = (type === 'lunch') ? this.state.config.maxLunchMonth : this.state.config.maxDinnerMonth;
+
+                for (let dKey in currentCal) {
+                    if (dKey.substring(0, 7) === monthStr) { // Filtramos fechas del mismo año-mes
+                        if (currentCal[dKey][type] && currentCal[dKey][type].id === dishId) monthCount++;
+                    }
+                }
+                if (monthCount >= maxMonthLimit) return false;
+
+                return true; // Ha superado con éxito todos los controles de calidad
+            },
+
+
+            // --- 9.1 PANEL DE ESTADÍSTICAS ---
+            renderStatsDashboard() {
+                const container = document.getElementById("stats-grid-container");
+                container.innerHTML = "";
+
+                if (this.state.dishes.length === 0) {
+                    container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted);">Crea platos para ver métricas de consumo.</p>`;
+                    return;
+                }
+
+                const todayStr = this.formatDateString(new Date());
+                const currentMonth = todayStr.substring(0, 7);
+                const currentYear = todayStr.substring(0, 4);
+
+                this.state.dishes.forEach(dish => {
+                    let countMonth = 0;
+                    let countYear = 0;
+                    let lastAppearance = "Nunca";
+                    let nextAppearance = "No programada";
+
+                    // Ordenar todas las fechas registradas del calendario para buscar cercanías históricas
+                    const sortedDates = Object.keys(this.state.calendar).sort();
+
+                    sortedDates.forEach(dateStr => {
+                        const slot = this.state.calendar[dateStr];
+                        const usesDish = (slot.lunch && slot.lunch.id === dish.id) || (slot.dinner && slot.dinner.id === dish.id);
+
+                        if (usesDish) {
+                            if (dateStr.substring(0, 7) === currentMonth) countMonth++;
+                            if (dateStr.substring(0, 4) === currentYear) countYear++;
+
+                            // Calcular última y próxima aparición relativa a hoy
+                            if (dateStr < todayStr) {
+                                lastAppearance = dateStr.split('-').reverse().join('/');
+                            } else if (dateStr >= todayStr && nextAppearance === "No programada") {
+                                nextAppearance = dateStr.split('-').reverse().join('/');
+                            }
+                        }
+                    });
+
+                    const div = document.createElement("div");
+                    div.className = "stat-card";
+                    div.innerHTML = `
+                        <div class="stat-header">
+                            <strong style="font-size:1rem;">${dish.name}</strong>
+                            <span style="font-size:0.8rem; background:var(--border-color); padding:2px 8px; border-radius:12px;">
+                                ${dish.type === 'lunch' ? '☀️ Comida' : '🌙 Cena'}
+                            </span>
+                        </div>
+                        <div class="stat-row"><span>Usado este mes:</span> <span>${countMonth} veces</span></div>
+                        <div class="stat-row"><span>Usado este año:</span> <span>${countYear} veces</span></div>
+                        <div class="stat-row" style="margin-top:0.5rem; font-size:0.8rem; color:var(--text-muted);">
+                            <span>Pasado: ${lastAppearance}</span>
+                            <span>Futuro: ${nextAppearance}</span>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            },
+
+            // --- 9.2 EXPORTAR / IMPORTAR RESPALDOS JSON ---
+            exportDataJSON() {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.state));
+                const downloadNode = document.createElement('a');
+                downloadNode.setAttribute("href", dataStr);
+                downloadNode.setAttribute("download", "menus_planning_backup.json");
+                document.body.appendChild(downloadNode);
+                downloadNode.click();
+                downloadNode.remove();
+                this.showToast("Archivo JSON descargado.");
+            },
+
+            importDataJSON() {
+                const fileInput = document.getElementById("import-file-input");
+                if (fileInput.files.length === 0) {
+                    alert("Por favor, selecciona primero un archivo .json de respaldo válido.");
+                    return;
+                }
+
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const imported = JSON.parse(e.target.result);
+                        if (imported.dishes && imported.config) {
+                            this.state.dishes = imported.dishes || [];
+                            this.state.fixedMeals = imported.fixedMeals || [];
+                            this.state.events = imported.events || [];
+                            this.state.calendar = imported.calendar || {};
+                            this.state.config = imported.config || this.state.config;
+
+                            this.saveLocalStorage();
+                            this.renderAll();
+                            this.loadRulesIntoForm();
+                            this.populateFixedDishDropdown();
+                            this.showToast("Copia de seguridad restaurada correctamente.");
+                        } else {
+                            alert("Formato de datos JSON no compatible.");
+                        }
+                    } catch (err) {
+                        alert("Error crítico al procesar el JSON: " + err.message);
+                    }
+                };
+                reader.readAsText(file);
+            },
+
+            factoryReset() {
+                if(confirm("🚨 ¡ATENCIÓN MÁXIMA! Se eliminarán de forma irreversible todos tus platos creados, configuraciones de frecuencia e historial de menús. ¿Deseas borrarlo todo?")) {
+                    localStorage.removeItem("menus_planning_db");
+                    window.location.reload();
+                }
+            }
+        };
+
+        // Arrancar la ejecución de la app al cargar el DOM de manera nativa sin retardos
+        document.addEventListener("DOMContentLoaded", () => App.init());
+
+    </script>
 </body>
 </html>
