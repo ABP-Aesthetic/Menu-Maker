@@ -583,15 +583,11 @@
                     <form id="dish-form" onsubmit="App.handleDishSubmit(event)">
                         <input type="hidden" id="dish-id">
                         <div class="form-group">
-    <label for="dish-name">Nombre de la Receta</label>
-    <input type="text" id="dish-name" placeholder="Ej. Paella de Verduras, Crema de Calabacín..." required>
-</div>
-<div class="form-group">
-    <label for="recipe-steps">Pasos / Elaboración de la Receta (Opcional)</label>
-    <textarea id="recipe-steps" rows="4" placeholder="Escribe aquí cómo se prepara paso a paso..." style="width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-base); color: var(--text-main); font-size: 0.95rem; outline: none; resize: vertical;"></textarea>
-</div>
-<div class="form-group">
-    <label for="dish-type">Momento del Día</label>
+                            <label for="dish-name">Nombre de la Receta</label>
+                            <input type="text" id="dish-name" placeholder="Ej. Paella de Verduras, Crema de Calabacín..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dish-type">Momento del Día</label>
                             <select id="dish-type" required>
                                 <option value="lunch">☀️ Almuerzo / Comida</option>
                                 <option value="dinner">🌙 Cena</option>
@@ -615,15 +611,6 @@
                 <div class="card">
                     <h3>📋 Inventario de Recetas</h3>
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Administra tus listas exclusivas de comidas y cenas.</p>
-
-                    <!-- NUEVA SECCIÓN: RECETAS SUGERIDAS DE FÁBRICA CON ETIQUETAS -->
-                    <div style="background: var(--bg-base); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 1.5rem;">
-                        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem;">💡 Recetas Sugeridas para Añadir (De Fábrica)</h4>
-                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.8rem;">Haz clic en una sugerencia para incorporarla automáticamente a tu inventario con sus etiquetas e ingredientes.</p>
-                        <div id="factory-suggestions-container" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 200px; overflow-y: auto;">
-                            <!-- Las sugerencias se cargarán aquí por código -->
-                        </div>
-                    </div>
                     
                     <div class="search-filter-bar">
                         <input type="text" id="dish-search" placeholder="🔍 Buscar receta..." oninput="App.renderDishesLists()">
@@ -704,11 +691,11 @@
                         
                         <label class="toggle-container">
                             <input type="checkbox" id="rule-no-consecutive" class="toggle-input">
-                            <span>Impedir terminantemente la misma receta en días consecutivos (comida/cena seguidos o de un día a otro)</span>
+                            <span>Impedir terminantemente el mismo plato en días consecutivos (comida/cena seguidos o de un día a otro)</span>
                         </label>
 
                         <div class="form-group" style="max-width: 400px; margin-top: 1rem;">
-                            <label for="rule-separation-days">Separación mínima obligatoria para una misma receta:</label>
+                            <label for="rule-separation-days">Separación mínima obligatoria para un mismo plato:</label>
                             <select id="rule-separation-days">
                                 <option value="0">0 días (Puede repetirse libremente respetando máximos)</option>
                                 <option value="1">1 día de separación intermedio</option>
@@ -730,8 +717,8 @@
         <section id="view-fixed" class="view-section">
             <div class="grid-2">
                 <div class="card">
-                    <h3>📌 Reglas de Recetas Fijas Obligatorios</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">Configura recetas fijas inamovibles (Ej. Viernes Almuerzo = Paella).</p>
+                    <h3>📌 Reglas de Platos Fijos Obligatorios</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">Configura platos fijos inamovibles (Ej. Viernes Almuerzo = Paella).</p>
                     
                     <form onsubmit="App.handleAddFixedMeal(event)">
                         <div class="form-group">
@@ -751,7 +738,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Recetas Asignadas</label>
+                            <label>Plato Asignado</label>
                             <select id="fixed-dish-select" required>
                                 </select>
                         </div>
@@ -974,14 +961,7 @@
                 document.getElementById(`view-${viewId}`).classList.add('active');
                 
                 // Marcar botón activo ignorando el del modo oscuro
-                const targetBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.textContent.toLowerCase().includes(viewId === 'planner' ? 'planificador' : viewId === 'dishes' ? 'recetas' : viewId === 'rules' ? 'reglas' : viewId === 'fixed' ? 'fijos' : viewId === 'stats' ? 'estadísticas' : 'datos'));
-                if (targetBtn) targetBtn.classList.add('active');
-                
-                this.renderAll();
-            },
-                
-                // Marcar botón activo ignorando el del modo oscuro
-                const targetBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.textContent.toLowerCase().includes(viewId === 'planner' ? 'planificador' : viewId === 'dishes' ? 'recetas' : viewId === 'rules' ? 'reglas' : viewId === 'fixed' ? 'fijos' : viewId === 'stats' ? 'estadísticas' : 'datos'));
+                const targetBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.textContent.toLowerCase().includes(viewId === 'planner' ? 'planificador' : viewId === 'dishes' ? 'platos' : viewId === 'rules' ? 'reglas' : viewId === 'fixed' ? 'fijos' : viewId === 'stats' ? 'estadísticas' : 'datos'));
                 if (targetBtn) targetBtn.classList.add('active');
                 
                 this.renderAll();
@@ -1061,7 +1041,7 @@
                         
                         // Construcción del desplegable inteligente para cambio manual
                         const select = document.createElement("select");
-                        select.innerHTML = `<option value="">-- Vacío / Elegir recetas --</option>`;
+                        select.innerHTML = `<option value="">-- Vacío / Elegir plato --</option>`;
                         
                         // Si existe un evento bloqueante de fecha, deshabilitar edición y mostrar evento
                         const foundEvent = this.state.events.find(e => e.date === dateStr && e.type === type);
@@ -1087,7 +1067,7 @@
                             select.onchange = (e) => this.handleManualCellChange(dateStr, type, e.target.value);
                             container.appendChild(select);
 
-                            // Mostrar etiqueta de origen de la receta
+                            // Mostrar etiqueta de origen del plato
                             if (slot) {
                                 const badge = document.createElement("span");
                                 if (slot.origin === 'fixed') {
@@ -1167,7 +1147,7 @@
                         dish.name = nameInput;
                         dish.type = typeInput;
                         dish.season = seasonInput;
-                        this.showToast("Receta actualizasa.");
+                        this.showToast("Receta actualizada.");
                     }
                 } else {
                     // Nueva Receta
@@ -1178,7 +1158,7 @@
                         season: seasonInput
                     };
                     this.state.dishes.push(newDish);
-                    this.showToast("Receta creado correctamente.");
+                    this.showToast("Receta creada correctamente.");
                 }
 
                 this.resetDishForm();
@@ -1316,7 +1296,7 @@
                 const dayNames = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 
                 if (this.state.fixedMeals.length === 0) {
-                    container.innerHTML = `<p style="padding:1rem;color:var(--text-muted);font-size:0.9rem;">No hay recetas fijas programadas.</p>`;
+                    container.innerHTML = `<p style="padding:1rem;color:var(--text-muted);font-size:0.9rem;">No hay platos fijos programados.</p>`;
                     return;
                 }
 
@@ -1327,7 +1307,7 @@
                     div.innerHTML = `
                         <div class="dish-info">
                             <span class="dish-name">${dayNames[f.dayOfWeek]} (${f.type === 'lunch' ? 'Comida' : 'Cena'})</span>
-                            <span class="season-indicator">📌 ${dish ? dish.name : 'Receta Desconocido'}</span>
+                            <span class="season-indicator">📌 ${dish ? dish.name : 'Plato Desconocido'}</span>
                         </div>
                         <button class="action-btn" onclick="App.deleteFixedMeal('${f.id}')" style="color:#ef4444;">🗑️</button>
                     `;
@@ -1433,7 +1413,7 @@
             // ==========================================================================
             generateCurrentWeekAutomatic() {
                 if (this.state.dishes.length === 0) {
-                    this.openModal("Faltan Datos", "No puedes planificar automáticamente si no tienes recetas registradas en tu inventario. Crea algunos primero.");
+                    this.openModal("Faltan Datos", "No puedes planificar automáticamente si no tienes platos registrados en tu inventario. Crea algunos primero.");
                     return;
                 }
 
@@ -1449,7 +1429,7 @@
                 // Clonamos el estado global excluyendo las celdas de la semana en curso para que no distorsionen los cálculos
                 const workingCalendar = JSON.parse(JSON.stringify(this.state.calendar));
                 
-                // Inicializar slots obligatorios (Eventos y Recetas Fijos)
+                // Inicializar slots obligatorios (Eventos y Platos Fijos)
                 const slotsToFill = []; // Lista de objetos { date, type } que la IA rellenará de forma aleatoria inteligente
                 
                 let dayCounter = 1; // 1 = Lunes, 2 = Martes ... 6 = Sábado, 0 = Domingo (según getDay nativo español coordinado)
@@ -1644,7 +1624,7 @@
                 container.innerHTML = "";
 
                 if (this.state.dishes.length === 0) {
-                    container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted);">Crea platos para ver métricas de consumo.</p>`;
+                    container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--text-muted);">Crea recetas para ver métricas de consumo.</p>`;
                     return;
                 }
 
@@ -1745,7 +1725,7 @@
             },
 
             factoryReset() {
-                if(confirm("🚨 ¡ATENCIÓN MÁXIMA! Se eliminarán de forma irreversible todos tus platos creados, configuraciones de frecuencia e historial de menús. ¿Deseas borrarlo todo?")) {
+                if(confirm("🚨 ¡ATENCIÓN MÁXIMA! Se eliminarán de forma irreversible todas tus recetas creados, configuraciones de frecuencia e historial de menús. ¿Deseas borrarlo todo?")) {
                     localStorage.removeItem("menus_planning_db");
                     window.location.reload();
                 }
